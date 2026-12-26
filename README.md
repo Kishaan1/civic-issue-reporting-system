@@ -1,11 +1,11 @@
 <div align="center">
 
-<!-- Animated Wave Hero Banner -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:0284c7,100:10b981&height=220&section=header&text=CivicConnect&fontSize=55&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Real-Time%20Civic%20Issue%20Reporting%20%26%20Resolution%20Platform&descAlignY=60&descSize=18" width="100%" alt="CivicConnect Hero Banner" />
+<!-- Self-Hosted Animated Hero Banner -->
+<img src="./assets/hero-banner.svg" width="100%" alt="CivicConnect Hero Banner" />
 
 <!-- Dynamic Typing SVG -->
 <a href="#core-modules--features">
-  <img src="https://readme-typing-svg.demolab.com?font=Inter&weight=700&size=21&duration=3000&pause=1000&color=1673E8&center=true&vCenter=true&width=850&lines=Report+Potholes+%26+Streetlights+%F0%9F%93%8D;Track+Real-Time+City+Resolutions+%F0%9F%9A%A7;Empowering+Citizens+%26+Municipal+Teams+%F0%9F%8F%99%EF%B8%8F;Together+for+a+Cleaner+%26+Greener+City+%F0%9F%8C%B1" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Inter&weight=700&size=20&duration=3000&pause=1000&color=1673E8&center=true&vCenter=true&width=900&lines=Report+Potholes%2C+Streetlights+%26+Water+Leaks;Track+Live+Municipal+Resolution+Timelines;Data-Driven+Civic+Analytics+for+Smart+Cities" alt="Typing SVG" />
 </a>
 
 <br/><br/>
