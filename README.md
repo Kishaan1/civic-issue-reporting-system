@@ -12,6 +12,7 @@
 
 <!-- Live Dynamic Badges -->
 <p>
+  <a href="https://civic-issue-reporting-system-6.onrender.com" target="_blank"><img src="https://img.shields.io/badge/Live_Demo-Render-1673E8?style=for-the-badge&logo=render&logoColor=white" alt="Live Demo on Render" /></a>
   <img src="https://img.shields.io/badge/SIH25031-Clean_%26_Green_Tech-35B96A?style=for-the-badge&logo=leaflet&logoColor=white" alt="SIH25031" />
   <img src="https://img.shields.io/badge/Version-1.0.0-123B68?style=for-the-badge" alt="Version" />
   <img src="https://img.shields.io/badge/Build-Passing-16A34A?style=for-the-badge&logo=githubactions&logoColor=white" alt="Build Status" />
@@ -30,6 +31,7 @@
 </p>
 
 <p>
+  <a href="https://civic-issue-reporting-system-6.onrender.com" target="_blank"><strong>🌐 Live App</strong></a> •
   <a href="#visual-demo">Demo</a> •
   <a href="#core-modules--features">Features</a> •
   <a href="#system-workflow--architecture">Architecture</a> •
@@ -49,6 +51,11 @@
 ## Visual Demo
 
 <div align="center">
+
+<p>
+  🚀 <strong>Live Deployed App:</strong> <a href="https://civic-issue-reporting-system-6.onrender.com" target="_blank">https://civic-issue-reporting-system-6.onrender.com</a><br/>
+  <sub>Citizen: <code>demo@citizen.com</code> / <code>Citizen@123</code> &nbsp;·&nbsp; Admin: <code>admin@civic.local</code> / <code>Admin@12345</code></sub>
+</p>
 
 <img src="./assets/civicconnect-ppt-demo.gif" width="90%" style="border-radius:12px" alt="CivicConnect SIH25031 Presentation Slideshow" />
 
