@@ -42,6 +42,10 @@
 <!-- Animated Divider -->
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:123B68,50:1673E8,100:35B96A&height=3" width="100%" alt="Divider" />
 
+> [!NOTE]
+> **Problem Statement & Impact (SIH25031 — Clean & Green Tech · Government of Jharkhand):**
+> Citizens often lack a transparent, verifiable channel to report everyday civic failures such as potholes, garbage overflow, and broken streetlights. **CivicConnect** bridges citizens and municipal authorities with **sub-second `CIVIC-YYYY-NNNNN` reference generation**, **magic-byte `JPG`/`PNG` image verification**, **role-guarded same-origin sessions**, and **immutable `ComplaintUpdate` audit trails**—driving faster municipal turnaround and full public accountability.
+
 ## Visual Demo
 
 <div align="center">
@@ -95,6 +99,8 @@ flowchart LR
     B --> C["MySQL 8 (civic_db)<br/>(Save Complaint & PENDING Row)"]
     C --> D["Admin Console<br/>(Verify, Update Status & Remarks)"]
     D --> E["Live Citizen Tracking<br/>(Notifications & Timeline)"]
+    E ~~~ S[" "]
+    style S fill:transparent,stroke:transparent,color:transparent
 ```
 
 <!-- Animated Divider -->
@@ -207,6 +213,23 @@ cd civic-issue-reporting-system
 | `GET` | `/api/admin/users` | `ROLE_ADMIN` | List all registered citizens and administrators |
 
 </details>
+
+<!-- Animated Divider -->
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:123B68,50:1673E8,100:35B96A&height=3" width="100%" alt="Divider" />
+
+## 👥 Team & Acknowledgments
+
+Built for **Smart India Hackathon (SIH25031)** under the **Clean & Green Tech** theme.
+
+| Member | Role | Focus Area | GitHub |
+| :--- | :--- | :--- | :--- |
+| **Team Member 1** | Backend Engineer | Spring Boot, Security, JPA & File Storage | [@github-handle](https://github.com/github-handle) |
+| **Team Member 2** | Frontend & UI/UX Designer | Citizen/Admin Portals, Motion UI & Chart.js | [@github-handle](https://github.com/github-handle) |
+| **Team Member 3** | Database & QA Engineer | MySQL Schema, Data Seeding & Smoke Testing | [@github-handle](https://github.com/github-handle) |
+
+## 📄 License
+
+This project is licensed under the **MIT License** — feel free to use, modify, and distribute it with attribution.
 
 <div align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&color=0:35B96A,50:1673E8,100:123B68&height=110&section=footer" width="100%" alt="CivicConnect Footer" />
