@@ -1,11 +1,11 @@
 <div align="center">
 
 <!-- Animated Wave Hero Banner -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:123B68,50:1673E8,100:35B96A&height=210&section=header&text=CivicConnect&fontSize=52&fontColor=ffffff&fontAlignY=38&desc=SIH25031%20%C2%B7%20Crowdsourced%20Civic%20Issue%20Reporting%20%26%20Resolution%20System&descSize=16&descAlignY=60&animation=fadeIn" width="100%" alt="CivicConnect Hero Banner" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:0284c7,100:10b981&height=220&section=header&text=CivicConnect&fontSize=55&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Real-Time%20Civic%20Issue%20Reporting%20%26%20Resolution%20Platform&descAlignY=60&descSize=18" width="100%" alt="CivicConnect Hero Banner" />
 
 <!-- Dynamic Typing SVG -->
 <a href="#core-modules--features">
-  <img src="https://readme-typing-svg.demolab.com?font=Inter&weight=700&size=21&duration=3000&pause=1000&color=1673E8&center=true&vCenter=true&width=640&lines=Report+Potholes+%26+Streetlights+%F0%9F%93%8D;Track+Real-Time+City+Resolutions+%F0%9F%9A%A7;Empowering+Citizens+%26+Municipal+Teams+%F0%9F%8F%99%EF%B8%8F;Together+for+a+Cleaner+%26+Greener+City+%F0%9F%8C%B1" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Inter&weight=700&size=21&duration=3000&pause=1000&color=1673E8&center=true&vCenter=true&width=850&lines=Report+Potholes+%26+Streetlights+%F0%9F%93%8D;Track+Real-Time+City+Resolutions+%F0%9F%9A%A7;Empowering+Citizens+%26+Municipal+Teams+%F0%9F%8F%99%EF%B8%8F;Together+for+a+Cleaner+%26+Greener+City+%F0%9F%8C%B1" alt="Typing SVG" />
 </a>
 
 <br/><br/>
@@ -46,10 +46,30 @@
 
 <div align="center">
 
-<!-- Replace the placeholder below with your recorded GIF/WebP walkthrough -->
-<img src="https://placehold.co/960x480/0D2B4E/FFFFFF?text=CivicConnect+Demo+%E2%80%94+Citizen+Portal+%26+Admin+Analytics+Dashboard" width="90%" alt="CivicConnect Citizen Reporting & Admin Dashboard Demo" />
+<img src="./assets/civicconnect-ppt-demo.gif" width="90%" style="border-radius:12px" alt="CivicConnect SIH25031 Presentation Slideshow" />
 
-<sub><i>Citizen Dashboard (Cinematic Hero, Count-Up KPIs & Live Timeline) + Administrator Command Console (Chart.js Analytics & Status Workflow)</i></sub>
+<br/><sub><i>Auto-advancing SIH25031 presentation walkthrough (14 slides · 3.5s per slide) — Citizen Portal, Admin Console, Architecture &amp; Live Workflow</i></sub>
+
+<br/><br/>
+
+### 📸 Application Screenshots
+
+<table>
+  <tr>
+    <th align="center">Citizen Portal</th>
+    <th align="center">Admin Analytics Console</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="./assets/citizen-portal.png" width="100%" alt="CivicConnect Citizen Portal Dashboard" />
+      <br/><sub><i>Cinematic hero, count-up KPIs, quick report tiles &amp; live status timeline</i></sub>
+    </td>
+    <td align="center">
+      <img src="./assets/admin-console.png" width="100%" alt="CivicConnect Administrator Command Console" />
+      <br/><sub><i>6 live status cards, Chart.js Category Doughnut, Trend Line &amp; triage table</i></sub>
+    </td>
+  </tr>
+</table>
 
 </div>
 
@@ -71,10 +91,10 @@
 
 ```mermaid
 flowchart LR
-    A["Citizen Submits Issue<br/>(Title, Category, Location, Photo)"] --> B["Spring Boot API<br/>(Validates Image & Assigns CIVIC-YYYY-NNNNN)"]
-    B --> C["MySQL 8 (civic_db)<br/>(Persists Complaint + Initial PENDING Audit Row)"]
-    C --> D["Municipal Admin Review<br/>(Verify, Update Status & Add Official Remarks)"]
-    D --> E["Live Citizen Tracking<br/>(Notification Bell + Vertical Timeline Resolution)"]
+    A["Citizen Portal<br/>(Title, Category & Photo)"] --> B["Spring Boot API<br/>(Validate & Assign CIVIC-ID)"]
+    B --> C["MySQL 8 (civic_db)<br/>(Save Complaint & PENDING Row)"]
+    C --> D["Admin Console<br/>(Verify, Update Status & Remarks)"]
+    D --> E["Live Citizen Tracking<br/>(Notifications & Timeline)"]
 ```
 
 <!-- Animated Divider -->
