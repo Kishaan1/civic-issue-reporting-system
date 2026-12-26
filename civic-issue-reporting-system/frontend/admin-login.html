@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Administrator Login — CivicConnect</title>
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="auth-side" style="background:var(--primary-dark)">
+      <div>
+        <a class="logo text-white" href="index.html">
+          <span class="mark" style="background:rgba(255,255,255,.15)"><i class="bi bi-shield-lock"></i></span>
+          <span>CivicConnect<small style="color:#9BB0CE">Municipal Administration</small></span>
+        </a>
+      </div>
+      <div class="my-auto">
+        <span class="hero-badge mb-3"><i class="bi bi-shield-fill-check"></i> Restricted Admin Access</span>
+        <h2 class="fw-800 display-6 mb-3">Civic Command &amp; Resolution Console</h2>
+        <p class="text-white-50 mb-4">Review citizen submissions, dispatch field actions, post official remarks, and monitor city-wide resolution analytics.</p>
+        <div class="p-3 rounded-3" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15)">
+          <div class="small fw-bold mb-1">Demo Administrator Credentials</div>
+          <div class="small text-white-50">Email: <code class="text-white">admin@civic.local</code> &middot; Password: <code class="text-white">Admin@12345</code></div>
+        </div>
+      </div>
+      <div class="small text-white-50">&copy; 2026 CivicConnect · Government of Jharkhand</div>
+    </div>
+
+    <div class="auth-main">
+      <div class="auth-box">
+        <div class="d-lg-none mb-3">
+          <a class="logo" href="index.html">
+            <span class="mark"><i class="bi bi-shield-lock"></i></span>
+            <span>CivicConnect Admin</span>
+          </a>
+        </div>
+        <h3 class="fw-800 mb-1" style="color:var(--primary)">Administrator Sign In</h3>
+        <p class="text-muted-2 small mb-4">Authorized municipal officials only.</p>
+
+        <div id="errBox" class="alert alert-danger d-none py-2 small" role="alert"></div>
+
+        <form id="adminLoginForm" novalidate>
+          <div class="mb-3">
+            <label class="form-label" for="email">Official Email<span class="required-star">*</span></label>
+            <input type="email" class="form-control" id="email" placeholder="admin@civic.local" required>
+          </div>
+          <div class="mb-4">
+            <label class="form-label" for="password">Password<span class="required-star">*</span></label>
+            <div class="position-relative">
+              <input type="password" class="form-control pe-5" id="password" placeholder="Enter administrator password" required>
+              <button type="button" class="pw-toggle" data-pw-toggle="password" aria-label="Show password"><i class="bi bi-eye"></i></button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-navy w-100 py-2" id="submitBtn">
+            <i class="bi bi-shield-lock"></i> Sign In to Console
+          </button>
+        </form>
+
+        <div class="text-center mt-4 pt-3 border-top small">
+          <a href="login.html" class="text-muted-2 fw-600"><i class="bi bi-arrow-left me-1"></i>Back to Citizen Login</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    bindPasswordToggles();
+
+    document.getElementById('adminLoginForm').onsubmit = async e => {
+      e.preventDefault();
+      const errBox = document.getElementById('errBox');
+      errBox.classList.add('d-none');
+
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      if (!email || !password) {
+        errBox.textContent = 'Please enter both official email and password.';
+        errBox.classList.remove('d-none');
+        return;
+      }
+
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Verifying…';
+      try {
+        const user = await api('/api/auth/login', { method: 'POST', body: { email, password } });
+        if (user.role !== 'ADMIN') {
+          await api('/api/auth/logout', { method: 'POST' });
+          errBox.textContent = 'This account does not have Administrator privileges.';
+          errBox.classList.remove('d-none');
+          btn.disabled = false;
+          btn.innerHTML = '<i class="bi bi-shield-lock"></i> Sign In to Console';
+          return;
+        }
+        const next = qs('next');
+        location.href = (next && !next.startsWith('http')) ? next : 'admin-dashboard.html';
+      } catch (err) {
+        errBox.textContent = err.message || 'Invalid administrator credentials.';
+        errBox.classList.remove('d-none');
+        btn.disabled = false;
+        btn.innerHTML = '<i class="bi bi-shield-lock"></i> Sign In to Console';
+      }
+    };
+  </script>
+</body>
+</html>

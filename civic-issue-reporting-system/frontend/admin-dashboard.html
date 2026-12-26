@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin Dashboard — CivicConnect</title>
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <div id="page" class="d-none">
+    <!-- Welcome Hero Banner -->
+    <section class="admin-hero-banner d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <svg class="hero-skyline" viewBox="0 0 600 180" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M20 180V110H65V70H110V180H20ZM125 180V50H185V95H225V180H125ZM240 180V80H295V35H355V180H240ZM370 180V90H430V55H485V180H370ZM500 180V75H565V115H600V180H500Z" fill="rgba(255,255,255,0.25)"/>
+        <circle cx="95" cy="155" r="24" fill="#35B96A"/>
+        <circle cx="235" cy="160" r="20" fill="#35B96A"/>
+        <circle cx="365" cy="152" r="26" fill="#35B96A"/>
+        <circle cx="495" cy="158" r="22" fill="#35B96A"/>
+      </svg>
+      <div class="hero-content">
+        <h2 class="fw-800 mb-1">Welcome, <span class="hero-green">Admin!</span></h2>
+        <p class="mb-3 text-white-50">Here's what's happening with civic issues in your area today.</p>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <span class="last-updated"><i class="bi bi-clock"></i> Last Updated: <span id="lastUpdated">—</span></span>
+          <button type="button" class="btn btn-sm btn-outline-light border-opacity-25" id="refreshBtn" title="Refresh dashboard data">
+            <i class="bi bi-arrow-clockwise"></i> Refresh
+          </button>
+        </div>
+      </div>
+      <div class="city-motto d-none d-md-flex align-items-center gap-2">
+        <i class="bi bi-tree-fill"></i>
+        <span>Together for a Cleaner &amp; Greener City</span>
+      </div>
+    </section>
+
+    <!-- 6 Statistics Cards -->
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-xl-6 g-3 mb-4">
+      <div class="col">
+        <div class="stat-metric stat-border-blue">
+          <div class="ic ic-blue"><i class="bi bi-people-fill"></i></div>
+          <div><div class="num" id="sTotal">—</div><div class="lbl">Total Complaints</div></div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="stat-metric stat-border-amber">
+          <div class="ic ic-amber"><i class="bi bi-clock-fill"></i></div>
+          <div><div class="num" id="sPending">—</div><div class="lbl">Pending</div></div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="stat-metric stat-border-sky">
+          <div class="ic" style="background:#E0F2FE;color:#0284C7"><i class="bi bi-eye-fill"></i></div>
+          <div><div class="num" id="sReview">—</div><div class="lbl">Under Review</div></div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="stat-metric stat-border-purple">
+          <div class="ic ic-purple"><i class="bi bi-gear-fill"></i></div>
+          <div><div class="num" id="sProgress">—</div><div class="lbl">In Progress</div></div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="stat-metric stat-border-green">
+          <div class="ic ic-green"><i class="bi bi-check-circle-fill"></i></div>
+          <div><div class="num" id="sResolved">—</div><div class="lbl">Resolved</div></div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="stat-metric stat-border-red">
+          <div class="ic ic-red"><i class="bi bi-x-circle-fill"></i></div>
+          <div><div class="num" id="sRejected">—</div><div class="lbl">Rejected</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Analytics Section (Side by Side) -->
+    <div class="row g-4 mb-4">
+      <!-- A. Complaints by Category -->
+      <div class="col-lg-6">
+        <div class="card-x p-4 h-100">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+              <h5 class="fw-bold mb-0">Complaints by Category</h5>
+              <small class="text-muted-2">Distribution across civic departments</small>
+            </div>
+            <select class="form-select form-select-sm w-auto" id="catRange" aria-label="Category time filter">
+              <option value="week">This Week</option>
+              <option value="month">This Month</option>
+              <option value="3months">Last 3 Months</option>
+              <option value="year" selected>This Year</option>
+            </select>
+          </div>
+          <div class="row align-items-center g-3">
+            <div class="col-sm-6">
+              <div class="doughnut-center-wrap">
+                <canvas id="catDoughnut"></canvas>
+                <div class="doughnut-center-label">
+                  <div class="total-num" id="catCenterTotal">0</div>
+                  <div class="total-sub">Total</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6" id="catLegend"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B. Complaints Trend -->
+      <div class="col-lg-6">
+        <div class="card-x p-4 h-100">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+              <h5 class="fw-bold mb-0">Complaints Trend</h5>
+              <small class="text-muted-2">Submission volume over time</small>
+            </div>
+            <select class="form-select form-select-sm w-auto" id="trendRange" aria-label="Trend time filter">
+              <option value="7d" selected>Last 7 Days</option>
+              <option value="30d">Last 30 Days</option>
+              <option value="6m">Last 6 Months</option>
+              <option value="1y">This Year</option>
+            </select>
+          </div>
+          <div style="position:relative;height:255px">
+            <canvas id="trendLine"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Complaints (Left) + Quick Actions Panel (Right) -->
+    <div class="row g-4">
+      <div class="col-xl-8">
+        <div class="card-x overflow-hidden h-100 d-flex flex-column">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 p-3 px-4 border-bottom">
+            <div>
+              <h5 class="fw-bold mb-0">Recent Complaints</h5>
+              <small class="text-muted-2">Latest civic reports submitted by citizens.</small>
+            </div>
+            <a href="manage-complaints.html" class="fw-600 small text-primary">View All <i class="bi bi-arrow-right"></i></a>
+          </div>
+
+          <!-- Inline Search & Filters -->
+          <div class="p-3 px-4 bg-light bg-opacity-50 border-bottom">
+            <div class="row g-2">
+              <div class="col-md-6">
+                <div class="input-icon-wrap">
+                  <i class="bi bi-search input-icon"></i>
+                  <input type="search" class="form-control form-control-sm" id="tblSearch" placeholder="Search ID, title, or location…">
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <select class="form-select form-select-sm" id="tblCat"><option value="">All Categories</option></select>
+              </div>
+              <div class="col-6 col-md-3">
+                <select class="form-select form-select-sm" id="tblStatus"><option value="">All Statuses</option></select>
+              </div>
+            </div>
+          </div>
+
+          <div class="desktop-table table-responsive flex-grow-1">
+            <table class="table table-x">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th class="sortable" data-sort="referenceCode">Reference ID <i class="bi bi-arrow-down-up small"></i></th>
+                  <th class="sortable" data-sort="title">Title <i class="bi bi-arrow-down-up small"></i></th>
+                  <th>Category</th>
+                  <th>Location</th>
+                  <th class="sortable" data-sort="createdAt">Date <i class="bi bi-arrow-down-up small"></i></th>
+                  <th class="sortable" data-sort="status">Status <i class="bi bi-arrow-down-up small"></i></th>
+                  <th class="text-end">Action</th>
+                </tr>
+              </thead>
+              <tbody id="recentRows"></tbody>
+            </table>
+          </div>
+          <div class="mobile-list p-3" id="recentCards"></div>
+
+          <div class="d-flex flex-wrap justify-content-between align-items-center p-3 px-4 border-top mt-auto">
+            <div class="small text-muted-2" id="tblPagerInfo">—</div>
+            <nav><ul class="pagination pagination-sm mb-0" id="tblPager"></ul></nav>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions Panel -->
+      <div class="col-xl-4">
+        <div class="card-x p-4 h-100 d-flex flex-column justify-content-between gap-3">
+          <div>
+            <h5 class="fw-bold mb-1">Quick Actions</h5>
+            <p class="text-muted-2 small mb-3">Jump directly to common administrative workflows.</p>
+            <div class="d-grid gap-2">
+              <a href="manage-complaints.html" class="btn btn-brand justify-content-between py-2 px-3">
+                <span><i class="bi bi-card-checklist me-2"></i>View All Complaints</span>
+                <i class="bi bi-chevron-right"></i>
+              </a>
+              <a href="admin-analytics.html" class="btn btn-navy justify-content-between py-2 px-3">
+                <span><i class="bi bi-bar-chart-line me-2"></i>View Analytics</span>
+                <i class="bi bi-chevron-right"></i>
+              </a>
+              <a href="admin-users.html" class="btn btn-outline-navy justify-content-between py-2 px-3">
+                <span><i class="bi bi-people me-2"></i>Manage Users</span>
+                <i class="bi bi-chevron-right"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="community-card mt-2">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="flex-shrink-0" aria-hidden="true">
+              <circle cx="24" cy="24" r="24" fill="#A7F3D0"/>
+              <path d="M24 36V20M24 26C19 26 15 22 15 17C20 17 24 21 24 26ZM24 22C29 22 33 18 33 13C28 13 24 17 24 22Z" stroke="#065F46" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div>
+              <div class="fw-bold small">Building a Better Community Together</div>
+              <div style="font-size:.76rem;opacity:.85">Every resolved report improves neighborhood safety and cleanliness.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    (async () => {
+      const user = await initPage('ADMIN', 'admin-dashboard.html');
+      if (!user) return;
+
+      const catFilter = document.getElementById('tblCat');
+      Object.entries(CATEGORY).forEach(([k, v]) => catFilter.add(new Option(v.label, k)));
+      const stFilter = document.getElementById('tblStatus');
+      Object.entries(STATUS).forEach(([k, v]) => stFilter.add(new Option(v.label, k)));
+
+      let allComplaints = [];
+      let catChart = null;
+      let trendChart = null;
+      let sortKey = 'createdAt';
+      let sortDir = -1;
+      let page = 1;
+      const PAGE_SIZE = 5;
+
+      const CAT_COLORS = ['#1673E8', '#35B96A', '#F59E0B', '#8B5CF6', '#0EA5E9', '#EF4444', '#123B68', '#64748B'];
+
+      function filterByDays(list, range) {
+        const now = new Date();
+        const daysMap = { week: 7, month: 30, '3months': 90, year: 365 };
+        const cutoff = new Date(now.getTime() - (daysMap[range] || 365) * 86400000);
+        return list.filter(c => parseDate(c.createdAt) >= cutoff);
+      }
+
+      function renderCategoryDoughnut() {
+        const range = document.getElementById('catRange').value;
+        const subset = filterByDays(allComplaints, range);
+        const counts = {};
+        subset.forEach(c => {
+          const lbl = c.categoryLabel || categoryLabel(c.category);
+          counts[lbl] = (counts[lbl] || 0) + 1;
+        });
+
+        const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+        const total = subset.length;
+        document.getElementById('catCenterTotal').textContent = total;
+
+        const labels = entries.length ? entries.map(e => e[0]) : ['No Data'];
+        const values = entries.length ? entries.map(e => e[1]) : [1];
+        const colors = entries.length ? entries.map((_, i) => CAT_COLORS[i % CAT_COLORS.length]) : ['#E5EAF1'];
+
+        catChart?.destroy();
+        catChart = new Chart(document.getElementById('catDoughnut'), {
+          type: 'doughnut',
+          data: { labels, datasets: [{ data: values, backgroundColor: colors, borderWidth: 2, borderColor: '#FFFFFF' }] },
+          options: {
+            responsive: true, maintainAspectRatio: false, cutout: '70%',
+            plugins: { legend: { display: false }, tooltip: { enabled: entries.length > 0 } }
+          }
+        });
+
+        document.getElementById('catLegend').innerHTML = entries.length
+          ? entries.map(([name, cnt], i) => {
+              const pct = total ? Math.round((cnt / total) * 100) : 0;
+              return `
+                <div class="cat-legend-item">
+                  <span class="d-flex align-items-center gap-2 text-truncate me-2">
+                    <span class="cat-dot" style="background:${colors[i]}"></span>
+                    <span class="text-truncate">${esc(name)}</span>
+                  </span>
+                  <span class="fw-bold text-nowrap">${cnt} <small class="text-muted-2 fw-normal">(${pct}%)</small></span>
+                </div>`;
+            }).join('')
+          : '<div class="text-muted-2 small text-center py-3">No complaints in this period.</div>';
+      }
+
+      function renderTrendLine() {
+        const range = document.getElementById('trendRange').value;
+        const now = new Date();
+        const buckets = new Map();
+
+        if (range === '7d' || range === '30d') {
+          const n = range === '7d' ? 7 : 30;
+          for (let i = n - 1; i >= 0; i--) {
+            const d = new Date(now.getTime() - i * 86400000);
+            const key = d.toISOString().slice(0, 10);
+            buckets.set(key, 0);
+          }
+          allComplaints.forEach(c => {
+            const key = parseDate(c.createdAt).toISOString().slice(0, 10);
+            if (buckets.has(key)) buckets.set(key, buckets.get(key) + 1);
+          });
+        } else {
+          const months = range === '6m' ? 6 : 12;
+          for (let i = months - 1; i >= 0; i--) {
+            const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+            const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+            buckets.set(key, 0);
+          }
+          allComplaints.forEach(c => {
+            const d = parseDate(c.createdAt);
+            const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+            if (buckets.has(key)) buckets.set(key, buckets.get(key) + 1);
+          });
+        }
+
+        const labels = [...buckets.keys()];
+        const data = [...buckets.values()];
+
+        trendChart?.destroy();
+        trendChart = new Chart(document.getElementById('trendLine'), {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [{
+              label: 'Complaints',
+              data,
+              borderColor: '#1673E8',
+              backgroundColor: 'rgba(22, 115, 232, 0.10)',
+              fill: true,
+              tension: 0.38,
+              pointRadius: 3.5,
+              pointBackgroundColor: '#1673E8'
+            }]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { grid: { display: false }, ticks: { maxTicksLimit: 8 } },
+              y: { beginAtZero: true, ticks: { precision: 0 } }
+            }
+          }
+        });
+      }
+
+      function renderTable() {
+        const q = document.getElementById('tblSearch').value.trim().toLowerCase();
+        const cat = catFilter.value;
+        const st = stFilter.value;
+
+        let list = allComplaints.filter(c => {
+          if (cat && c.category !== cat) return false;
+          if (st && c.status !== st) return false;
+          if (q && ![c.referenceCode, c.title, c.location].some(v => (v || '').toLowerCase().includes(q))) return false;
+          return true;
+        });
+
+        list.sort((a, b) => String(a[sortKey] || '').localeCompare(String(b[sortKey] || '')) * sortDir);
+
+        const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+        if (page > totalPages) page = totalPages;
+        const slice = list.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+
+        if (!slice.length) {
+          const empty = emptyBlock('inbox', 'No complaints match your filters.');
+          document.getElementById('recentRows').innerHTML = `<tr><td colspan="8">${empty}</td></tr>`;
+          document.getElementById('recentCards').innerHTML = empty;
+          document.getElementById('tblPagerInfo').textContent = '0 results';
+          document.getElementById('tblPager').innerHTML = '';
+          return;
+        }
+
+        const startIdx = (page - 1) * PAGE_SIZE;
+        document.getElementById('recentRows').innerHTML = slice.map((c, idx) => `
+          <tr>
+            <td class="text-muted-2 small">${startIdx + idx + 1}</td>
+            <td><span class="ref">${esc(c.referenceCode)}</span></td>
+            <td class="fw-600">${esc(c.title)}</td>
+            <td class="small text-muted-2">${esc(c.categoryLabel)}</td>
+            <td class="small text-muted-2">${esc(c.location)}</td>
+            <td class="small text-muted-2 text-nowrap">${esc(fmtDay(c.createdAt))}</td>
+            <td>${statusBadge(c.status)}</td>
+            <td class="text-end"><a href="admin-complaint.html?id=${c.id}" class="btn btn-outline-navy btn-sm">View</a></td>
+          </tr>`).join('');
+
+        document.getElementById('recentCards').innerHTML = slice.map(c => `
+          <div class="card-x p-3">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="ref">${esc(c.referenceCode)}</span>
+              ${statusBadge(c.status)}
+            </div>
+            <div class="fw-bold mb-1">${esc(c.title)}</div>
+            <div class="small text-muted-2 mb-2">${esc(c.categoryLabel)} &middot; ${esc(c.location)} &middot; ${esc(fmtDay(c.createdAt))}</div>
+            <a href="admin-complaint.html?id=${c.id}" class="btn btn-outline-navy btn-sm w-100">View Details</a>
+          </div>`).join('');
+
+        document.getElementById('tblPagerInfo').textContent = `Showing ${startIdx + 1}–${Math.min(startIdx + PAGE_SIZE, list.length)} of ${list.length}`;
+        const pager = document.getElementById('tblPager');
+        pager.innerHTML = '';
+        for (let p = 1; p <= totalPages; p++) {
+          const li = document.createElement('li');
+          li.className = `page-item ${p === page ? 'active' : ''}`;
+          li.innerHTML = `<button class="page-link" type="button">${p}</button>`;
+          li.onclick = () => { page = p; renderTable(); };
+          pager.appendChild(li);
+        }
+      }
+
+      async function loadDashboard() {
+        document.getElementById('recentRows').innerHTML = loadingRow(8);
+        try {
+          const [summary, list] = await Promise.all([
+            api('/api/admin/summary'),
+            api('/api/admin/complaints')
+          ]);
+          allComplaints = list || [];
+
+          document.getElementById('sTotal').textContent = summary.total;
+          document.getElementById('sPending').textContent = summary.pending;
+          document.getElementById('sReview').textContent = summary.underReview;
+          document.getElementById('sProgress').textContent = summary.inProgress;
+          document.getElementById('sResolved').textContent = summary.resolved;
+          document.getElementById('sRejected').textContent = summary.rejected;
+          document.getElementById('lastUpdated').textContent = new Date().toLocaleString('en-IN', {
+            day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+          });
+
+          renderCategoryDoughnut();
+          renderTrendLine();
+          renderTable();
+        } catch (e) {
+          toast(e.message, 'danger');
+        }
+      }
+
+      await loadDashboard();
+
+      document.getElementById('refreshBtn').onclick = () => { loadDashboard(); toast('Dashboard refreshed'); };
+      document.getElementById('catRange').onchange = renderCategoryDoughnut;
+      document.getElementById('trendRange').onchange = renderTrendLine;
+      document.getElementById('tblSearch').oninput = debounce(() => { page = 1; renderTable(); }, 200);
+      catFilter.onchange = () => { page = 1; renderTable(); };
+      stFilter.onchange = () => { page = 1; renderTable(); };
+
+      document.querySelectorAll('th.sortable').forEach(th => {
+        th.onclick = () => {
+          const k = th.getAttribute('data-sort');
+          if (sortKey === k) sortDir *= -1;
+          else { sortKey = k; sortDir = 1; }
+          renderTable();
+        };
+      });
+    })();
+  </script>
+</body>
+</html>

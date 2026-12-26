@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>My Profile — CivicConnect</title>
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <div id="page" class="d-none">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">My Profile</h1>
+        <p class="text-muted-2 small mb-0">Manage your account details and security settings.</p>
+      </div>
+      <button class="btn btn-outline-danger btn-sm" id="profileLogoutBtn"><i class="bi bi-box-arrow-left"></i> Logout</button>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <div class="card-x p-4 text-center">
+          <div class="avatar mx-auto mb-3" style="width:72px;height:72px;font-size:1.75rem" id="pAvatar">C</div>
+          <h5 class="fw-bold mb-1" id="pName">—</h5>
+          <p class="text-muted-2 small mb-3" id="pEmail">—</p>
+          <span class="sbadge s-UNDER_REVIEW mb-3"><i class="bi bi-person-badge"></i> Verified Citizen</span>
+          <div class="border-top pt-3 text-start small d-flex flex-column gap-2">
+            <div class="d-flex justify-content-between"><span class="text-muted-2">Member Since</span><span class="fw-600" id="pJoined">—</span></div>
+            <div class="d-flex justify-content-between"><span class="text-muted-2">Mobile Number</span><span class="fw-600 text-muted-2">Not stored on backend</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="card-x p-4 mb-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h6 class="fw-bold mb-0"><i class="bi bi-person-lines-fill me-2 text-primary"></i>Profile Information</h6>
+            <button type="button" class="btn btn-outline-navy btn-sm" id="editProfileBtn"><i class="bi bi-pencil"></i> Edit Profile</button>
+          </div>
+          <form id="profileForm" novalidate>
+            <div class="mb-3">
+              <label class="form-label" for="nameInput">Full Name<span class="required-star">*</span></label>
+              <input type="text" class="form-control" id="nameInput" minlength="2" maxlength="100" disabled required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="emailInput">Email Address</label>
+              <input type="email" class="form-control" id="emailInput" disabled>
+              <div class="form-text">Email cannot be changed after registration.</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="mobileInput">Mobile Number</label>
+              <input type="tel" class="form-control" id="mobileInput" placeholder="Not yet supported by backend User entity" disabled>
+            </div>
+            <div class="d-none d-flex gap-2" id="profileActions">
+              <button type="submit" class="btn btn-brand" id="saveProfileBtn"><i class="bi bi-check2"></i> Save Changes</button>
+              <button type="button" class="btn btn-outline-navy" id="cancelProfileBtn">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card-x p-4">
+          <h6 class="fw-bold mb-2"><i class="bi bi-key me-2 text-primary"></i>Change Password</h6>
+          <p class="small text-muted-2 mb-3">Password update UI is ready; backend endpoint <code>PUT /api/auth/password</code> is not yet implemented.</p>
+          <form id="pwForm" novalidate>
+            <div class="mb-3">
+              <label class="form-label" for="curPw">Current Password</label>
+              <input type="password" class="form-control" id="curPw" placeholder="Enter current password">
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-sm-6">
+                <label class="form-label" for="newPw">New Password</label>
+                <input type="password" class="form-control" id="newPw" placeholder="Min 8 characters">
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" for="confPw">Confirm New Password</label>
+                <input type="password" class="form-control" id="confPw" placeholder="Confirm password">
+              </div>
+            </div>
+            <button type="submit" class="btn btn-outline-navy"><i class="bi bi-shield-lock"></i> Update Password</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    (async () => {
+      const user = await initPage('CITIZEN', 'profile.html');
+      if (!user) return;
+
+      function fill(u) {
+        document.getElementById('pAvatar').textContent = u.name.trim().charAt(0).toUpperCase();
+        document.getElementById('pName').textContent = u.name;
+        document.getElementById('pEmail').textContent = u.email;
+        document.getElementById('pJoined').textContent = fmtDay(u.createdAt);
+        document.getElementById('nameInput').value = u.name;
+        document.getElementById('emailInput').value = u.email;
+      }
+      let currentUser = user;
+      fill(currentUser);
+
+      const nameInput = document.getElementById('nameInput');
+      const actions = document.getElementById('profileActions');
+      const editBtn = document.getElementById('editProfileBtn');
+
+      editBtn.onclick = () => {
+        nameInput.disabled = false;
+        nameInput.focus();
+        actions.classList.remove('d-none');
+        editBtn.classList.add('d-none');
+      };
+
+      document.getElementById('cancelProfileBtn').onclick = () => {
+        nameInput.value = currentUser.name;
+        nameInput.disabled = true;
+        actions.classList.add('d-none');
+        editBtn.classList.remove('d-none');
+      };
+
+      document.getElementById('profileForm').onsubmit = async e => {
+        e.preventDefault();
+        const name = nameInput.value.trim();
+        if (name.length < 2) return toast('Name must be at least 2 characters.', 'danger');
+        const btn = document.getElementById('saveProfileBtn');
+        btn.disabled = true;
+        try {
+          currentUser = await api('/api/auth/profile', { method: 'PUT', body: { name } });
+          fill(currentUser);
+          nameInput.disabled = true;
+          actions.classList.add('d-none');
+          editBtn.classList.remove('d-none');
+          toast('Profile updated successfully!');
+        } catch (err) {
+          toast(err.message, 'danger');
+        } finally {
+          btn.disabled = false;
+        }
+      };
+
+      document.getElementById('pwForm').onsubmit = e => {
+        e.preventDefault();
+        toast('Password change endpoint (PUT /api/auth/password) is not yet implemented on the backend.', 'warning');
+      };
+
+      document.getElementById('profileLogoutBtn').onclick = async () => {
+        try { await api('/api/auth/logout', { method: 'POST' }); } catch {}
+        location.href = 'login.html';
+      };
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CivicConnect — Crowdsourced Civic Issue Reporting &amp; Resolution</title>
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg site-nav py-2">
+    <div class="container">
+      <a class="logo" href="index.html">
+        <span class="mark"><i class="bi bi-shield-check"></i></span>
+        <span>CivicConnect<small>SIH25031 · Government of Jharkhand</small></span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto gap-lg-2 my-2 my-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#how-it-works">How It Works</a></li>
+          <li class="nav-item"><a class="nav-link" href="#categories">Categories</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="login.html" class="btn btn-outline-navy btn-sm">Login</a>
+          <a href="register.html" class="btn btn-brand btn-sm">Register</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="container position-relative">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <span class="hero-badge mb-3"><i class="bi bi-patch-check-fill"></i> Smart India Hackathon · Clean &amp; Green Tech</span>
+          <h1 class="mb-3">Report Civic Issues. Make Your Community Better.</h1>
+          <p class="lead mb-4">
+            A transparent, citizen-first platform to report potholes, garbage overflow, water leaks, broken streetlights, and drainage problems directly to municipal authorities with real-time tracking.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="submit-complaint.html" class="btn btn-teal btn-lg">
+              <i class="bi bi-plus-circle"></i> Report an Issue
+            </a>
+            <a href="track-complaint.html" class="btn btn-outline-light btn-lg">
+              <i class="bi bi-geo-alt"></i> Track Complaint
+            </a>
+          </div>
+          <div class="d-flex flex-wrap gap-4 mt-4 pt-2 text-white-50 small">
+            <span><i class="bi bi-check2-circle text-info me-1"></i> Instant Reference ID</span>
+            <span><i class="bi bi-check2-circle text-info me-1"></i> Photo Evidence Upload</span>
+            <span><i class="bi bi-check2-circle text-info me-1"></i> Verified Audit Timeline</span>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="hero-preview">
+            <div class="d-flex justify-content-between align-items-center pb-3 mb-3 border-bottom">
+              <div>
+                <div class="small text-muted-2 fw-600">Live Resolution Workflow</div>
+                <div class="fw-bold fs-5" style="color:var(--primary)">Transparent Civic Tracking</div>
+              </div>
+              <span class="sbadge s-IN_PROGRESS"><i class="bi bi-gear"></i> In Progress</span>
+            </div>
+            <div class="d-flex flex-column gap-3">
+              <div class="d-flex align-items-start gap-3 p-3 rounded-3" style="background:var(--bg)">
+                <div class="stat ic ic-amber" style="width:42px;height:42px;font-size:1.1rem"><i class="bi bi-camera"></i></div>
+                <div>
+                  <div class="fw-bold small">1. Citizen Submits Report</div>
+                  <div class="text-muted-2 small">Generates unique tracking code <span class="ref">CIVIC-2026-00001</span></div>
+                </div>
+              </div>
+              <div class="d-flex align-items-start gap-3 p-3 rounded-3" style="background:var(--bg)">
+                <div class="stat ic ic-blue" style="width:42px;height:42px;font-size:1.1rem"><i class="bi bi-search"></i></div>
+                <div>
+                  <div class="fw-bold small">2. Municipal Review &amp; Dispatch</div>
+                  <div class="text-muted-2 small">Authority verifies location &amp; assigns field crew with remarks</div>
+                </div>
+              </div>
+              <div class="d-flex align-items-start gap-3 p-3 rounded-3" style="background:var(--bg)">
+                <div class="stat ic ic-green" style="width:42px;height:42px;font-size:1.1rem"><i class="bi bi-check-circle-fill"></i></div>
+                <div>
+                  <div class="fw-bold small">3. Verified Resolution</div>
+                  <div class="text-muted-2 small">Every status transition is timestamped in the complaint history</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="section" id="how-it-works">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="section-eyebrow">Simple 4-Step Process</span>
+        <h2>How CivicConnect Works</h2>
+        <p class="text-muted-2 mx-auto" style="max-width:560px">From reporting an issue on your street to verified municipal closure in four clear stages.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="card-x step-card">
+            <div class="step-num">01</div>
+            <h5 class="fw-bold">Create Account</h5>
+            <p class="text-muted-2 small mb-0">Register in seconds as a citizen to submit and manage your civic reports securely.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="card-x step-card">
+            <div class="step-num">02</div>
+            <h5 class="fw-bold">Report Issue</h5>
+            <p class="text-muted-2 small mb-0">Choose a category, enter the location, describe the problem, and attach a JPG/PNG photo.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="card-x step-card">
+            <div class="step-num">03</div>
+            <h5 class="fw-bold">Authority Review</h5>
+            <p class="text-muted-2 small mb-0">Municipal administrators review the complaint, update status, and post official remarks.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="card-x step-card">
+            <div class="step-num">04</div>
+            <h5 class="fw-bold">Track Resolution</h5>
+            <p class="text-muted-2 small mb-0">Follow the step-by-step progress timeline using your unique <span class="ref">CIVIC-YYYY-NNNNN</span> ID.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Issue Categories -->
+  <section class="section section-alt" id="categories">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="section-eyebrow">What You Can Report</span>
+        <h2>Supported Civic Issue Categories</h2>
+      </div>
+      <div class="row g-3" id="categoryGrid"></div>
+    </div>
+  </section>
+
+  <!-- About & Platform Benefits -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5">
+          <span class="section-eyebrow">Why CivicConnect</span>
+          <h2 class="mb-3">Built for Accountability &amp; Faster Civic Action</h2>
+          <p class="text-muted-2 mb-4">
+            CivicConnect bridges the gap between citizens and municipal departments. Every report receives a tamper-resistant reference ID and a full audit log of administrator actions.
+          </p>
+          <a href="register.html" class="btn btn-brand">Get Started Free <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="col-lg-7">
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <div class="card-x p-4 h-100">
+                <i class="bi bi-upc-scan fs-3 text-primary mb-2 d-block"></i>
+                <h6 class="fw-bold">Unique Reference IDs</h6>
+                <p class="text-muted-2 small mb-0">Backend-generated <span class="ref">CIVIC-2026-XXXXX</span> IDs ensure zero collisions.</p>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="card-x p-4 h-100">
+                <i class="bi bi-clock-history fs-3 text-success mb-2 d-block"></i>
+                <h6 class="fw-bold">Full Status Timeline</h6>
+                <p class="text-muted-2 small mb-0">Every status transition preserves previous state, timestamp, and admin remark.</p>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="card-x p-4 h-100">
+                <i class="bi bi-shield-lock fs-3 text-primary mb-2 d-block"></i>
+                <h6 class="fw-bold">Role-Based Security</h6>
+                <p class="text-muted-2 small mb-0">Strict ownership checks protect citizen photos and complaint records.</p>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="card-x p-4 h-100">
+                <i class="bi bi-graph-up-arrow fs-3 text-success mb-2 d-block"></i>
+                <h6 class="fw-bold">Live Admin Analytics</h6>
+                <p class="text-muted-2 small mb-0">Real-time Chart.js insights help officials prioritize high-impact wards.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Statistics Section -->
+  <section class="section section-alt" id="stats">
+    <div class="container">
+      <div class="text-center mb-4">
+        <span class="section-eyebrow">Platform Transparency</span>
+        <h2>Live Complaint Statistics</h2>
+        <p class="text-muted-2 small" id="statsSubtitle">Checking live backend metrics…</p>
+      </div>
+      <div class="row g-3 justify-content-center" id="statsRow">
+        <div class="col-md-4">
+          <div class="card-x stat">
+            <div class="ic ic-navy"><i class="bi bi-clipboard-data"></i></div>
+            <div><div class="num" id="stTotal">—</div><div class="lbl">Complaints Reported</div></div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card-x stat">
+            <div class="ic ic-purple"><i class="bi bi-gear"></i></div>
+            <div><div class="num" id="stProgress">—</div><div class="lbl">In Progress / Review</div></div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card-x stat">
+            <div class="ic ic-green"><i class="bi bi-check-circle-fill"></i></div>
+            <div><div class="num" id="stResolved">—</div><div class="lbl">Complaints Resolved</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site" id="contact">
+    <div class="container">
+      <div class="row g-4 pb-4 border-bottom border-white border-opacity-10">
+        <div class="col-lg-5">
+          <div class="logo text-white mb-2">
+            <span class="mark" style="background:rgba(255,255,255,.15)"><i class="bi bi-shield-check"></i></span>
+            <span>CivicConnect<small style="color:#94A3B8">SIH25031 · Government of Jharkhand</small></span>
+          </div>
+          <p class="small text-white-50 mb-0">Crowdsourced Civic Issue Reporting and Resolution System empowering citizens and municipal teams to build cleaner, safer cities.</p>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h6 class="fw-bold text-white mb-3">Quick Links</h6>
+          <ul class="list-unstyled small d-flex flex-column gap-2">
+            <li><a href="login.html">Citizen Login</a></li>
+            <li><a href="register.html">Citizen Registration</a></li>
+            <li><a href="track-complaint.html">Track Complaint</a></li>
+            <li><a href="admin-login.html">Administrator Portal</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-4">
+          <h6 class="fw-bold text-white mb-3">Contact &amp; Support</h6>
+          <ul class="list-unstyled small d-flex flex-column gap-2 text-white-50">
+            <li><i class="bi bi-envelope me-2"></i>support@civicconnect.gov.in</li>
+            <li><i class="bi bi-telephone me-2"></i>1800-345-XXXX (Civic Helpline)</li>
+            <li><i class="bi bi-geo-alt me-2"></i>Clean &amp; Green Tech Cell, Ranchi, Jharkhand</li>
+          </ul>
+        </div>
+      </div>
+      <div class="d-flex flex-wrap justify-content-between align-items-center pt-3 small text-white-50">
+        <span>&copy; 2026 CivicConnect (SIH25031). All rights reserved.</span>
+        <span>Built with Spring Boot 3 &amp; Bootstrap 5</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    // Render 8 issue category cards from shared CATEGORY map
+    document.getElementById('categoryGrid').innerHTML = Object.entries(CATEGORY).map(([key, c]) => `
+      <div class="col-6 col-md-4 col-lg-3">
+        <a href="submit-complaint.html?category=${key}" class="card-x cat-card d-block">
+          <div class="cat-ic"><i class="bi bi-${c.icon}"></i></div>
+          <div class="fw-bold small">${esc(c.label)}</div>
+        </a>
+      </div>`).join('');
+
+    // Load live stats if authenticated (or public summary if available)
+    (async () => {
+      const sub = document.getElementById('statsSubtitle');
+      try {
+        const user = await api('/api/auth/me');
+        if (user.role === 'ADMIN') {
+          const s = await api('/api/admin/summary');
+          document.getElementById('stTotal').textContent = s.total;
+          document.getElementById('stProgress').textContent = s.underReview + s.inProgress;
+          document.getElementById('stResolved').textContent = s.resolved;
+          sub.textContent = 'Showing live system-wide totals from the backend.';
+        } else {
+          const s = await api('/api/complaints/my/summary');
+          document.getElementById('stTotal').textContent = s.total;
+          document.getElementById('stProgress').textContent = s.underReview + s.inProgress;
+          document.getElementById('stResolved').textContent = s.resolved;
+          sub.textContent = `Showing your personal complaint summary (${user.name}).`;
+        }
+      } catch {
+        sub.textContent = 'Sign in to view live portal metrics (public summary endpoint /api/public/summary is not yet exposed by the backend).';
+      }
+    })();
+  </script>
+</body>
+</html>
